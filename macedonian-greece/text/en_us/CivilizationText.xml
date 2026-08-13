@@ -13,6 +13,12 @@
 		<Row Tag="LOC_CIVILIZATION_MACEDON_DESCRIPTION">
 			<Text>A Greek civilization built around the combined arms of the Macedonian army. Fields Hoplites, Phalangites and Pezhetairoi together, and shares the Greek civic traditions and the Acropolis.</Text>
 		</Row>
+		<Row Tag="LOC_TRAIT_MACEDON_ABILITY_NAME">
+			<Text>Forced March</Text>
+		</Row>
+		<Row Tag="LOC_TRAIT_MACEDON_ABILITY_DESCRIPTION">
+			<Text>+1 [icon:Action_Move] Movement for [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Commanders[/TIP], while they have Units packed into them.</Text>
+		</Row>
 		<Row Tag="LOC_UNLOCK_PLAY_AS_ALEXANDER_MACEDON_TOOLTIP">
 			<Text>Alexander led the Macedonian army that these units were built around.</Text>
 		</Row>

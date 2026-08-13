@@ -4,8 +4,8 @@
 		<Row Domain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" CivilizationName="LOC_CIVILIZATION_MACEDON_NAME" CivilizationFullName="LOC_CIVILIZATION_MACEDON_FULLNAME" CivilizationDescription="LOC_CIVILIZATION_MACEDON_DESCRIPTION" CivilizationIcon="civ_sym_macedon.png" CivilizationIntroText="LOC_LOADING_CIV_INTRO_TEXT_GREECE"/>
 	</Civilizations>
 	<CivilizationItems>
-		<!-- Unique Ability: inherited from Greece along with TRAIT_GREECE_ABILITY. -->
-		<Row CivilizationDomain="AntiquityAgeCivilizations" AgeType="AGE_ANTIQUITY" CivilizationType="CIVILIZATION_MACEDON" Type="TRAIT_GREECE_ABILITY" Kind="KIND_TRAIT" Name="LOC_TRAIT_GREECE_ABILITY_NAME" Description="LOC_TRAIT_GREECE_ABILITY_DESCRIPTION"/>
+		<!-- Unique Ability -->
+		<Row CivilizationDomain="AntiquityAgeCivilizations" AgeType="AGE_ANTIQUITY" CivilizationType="CIVILIZATION_MACEDON" Type="TRAIT_MACEDON_ABILITY" Kind="KIND_TRAIT" Name="LOC_TRAIT_MACEDON_ABILITY_NAME" Description="LOC_TRAIT_MACEDON_ABILITY_DESCRIPTION"/>
 		<!-- Unique Units: all three, which is the point of the mod. -->
 		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" Type="UNIT_HOPLITE" Kind="KIND_UNIT" Name="LOC_UNIT_HOPLITE_NAME" Description="LOC_UNIT_HOPLITE_BASE_DESCRIPTION" Icon="ICON_UNIT_HOPLITE"/>
 		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" Type="UNIT_PHALANGITE" Kind="KIND_UNIT" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_UNIT_PHALANGITE_BASE_DESCRIPTION" Icon="UNIT_PHALANGITE"/>

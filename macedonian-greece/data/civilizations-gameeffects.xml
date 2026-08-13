@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+	<!-- Macedon's civilization ability. Deliberately modest: it replaces Greece's Demokratia,
+	     which was too much on top of three unique units.
+	     This was originally +1 Army Commander unit capacity, which turned out to be worthless -
+	     commander capacity is capped at 6 engine-side, so the bonus was swallowed entirely once
+	     a player took the Logistics promotion. Movement has no such ceiling, and a faster-
+	     marching army suits Alexander's campaigns better anyway. -->
+	<Modifier id="TRAIT_MOD_MACEDON_COMMANDER_MOVEMENT" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ARMY_ADJUST_MOVEMENT_RATE">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_UNIT_TAG_MATCHES">
+				<Argument name="Tag">UNIT_CLASS_ARMY_COMMANDER</Argument>
+			</Requirement>
+		</SubjectRequirements>
+		<Argument name="Amount">1</Argument>
+	</Modifier>
+</GameEffects>

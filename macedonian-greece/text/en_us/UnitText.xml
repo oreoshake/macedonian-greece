@@ -1,27 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Database>
 	<EnglishText>
+
+		<!-- Hoplites gain their +2 next to a Phalangite as well, via ABILITY_PHALANX_SUPPORT.
+		     These <Replace> rows restate the base text so it matches the actual behaviour.
+		     Note this also reaches vanilla Greece, which can never field a Phalangite. -->
+		<Replace Tag="LOC_UNIT_HOPLITE_BASE_DESCRIPTION">
+			<Text>Greek Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] if adjacent to another [icon:UNIT_HOPLITE] Hoplite or a [icon:UNIT_PHALANGITE] Phalangite.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_HOPLITE_DESCRIPTION">
+			<Text>Tier 1 Greek Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] if adjacent to another [icon:UNIT_HOPLITE] Hoplite or a [icon:UNIT_PHALANGITE] Phalangite.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_HOPLITE_2_DESCRIPTION">
+			<Text>Tier 2 Greek Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] if adjacent to another [icon:UNIT_HOPLITE] Hoplite or a [icon:UNIT_PHALANGITE] Phalangite.</Text>
+		</Replace>
+		<Replace Tag="LOC_UNIT_HOPLITE_3_DESCRIPTION">
+			<Text>Tier 3 Greek Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] if adjacent to another [icon:UNIT_HOPLITE] Hoplite or a [icon:UNIT_PHALANGITE] Phalangite.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_HOPLITE_DESCRIPTION">
+			<Text>+2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] if adjacent to another [icon:UNIT_HOPLITE] Hoplite or a [icon:UNIT_PHALANGITE] Phalangite.</Text>
+		</Replace>
+
 		<!-- Phalangite -->
 		<Row Tag="LOC_UNIT_PHALANGITE_NAME">
 			<Text>Phalangite</Text>
 		</Row>
 		<Row Tag="LOC_UNIT_PHALANGITE_BASE_DESCRIPTION">
-			<Text>Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to 2 or more enemy Units. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
+			<Text>Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
 		</Row>
 		<Row Tag="LOC_UNIT_PHALANGITE_DESCRIPTION">
-			<Text>Tier 2 Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to 2 or more enemy Units. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
+			<Text>Tier 2 Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
 		</Row>
 		<Row Tag="LOC_UNIT_PHALANGITE_2_DESCRIPTION">
-			<Text>Tier 3 Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to 2 or more enemy Units. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
+			<Text>Tier 3 Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
 		</Row>
 		<Row Tag="LOC_ABILITY_PHALANGITE_DESCRIPTION">
-			<Text>[BLIST][LI]+3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to 2 or more enemy Units.[LI]+2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite.[LI]+2 [icon:NAR_REW_COMBAT] Combat Strength against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP].[LI]Suffers a heavier flanking penalty when defending.[/BLIST]</Text>
+			<Text>[BLIST][LI]+2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite.[LI]+2 [icon:NAR_REW_COMBAT] Combat Strength against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP].[LI]Suffers a heavier flanking penalty when defending.[/BLIST]</Text>
 		</Row>
 		<Row Tag="LOC_ABILITY_PHALANGITE_ADJACENT_PREVIEW">
 			<Text>+{1_Amount} Adjacent Phalangite</Text>
-		</Row>
-		<Row Tag="LOC_ABILITY_PHALANGITE_SURROUNDED_PREVIEW">
-			<Text>+{1_Amount} Sarissa Wall</Text>
 		</Row>
 		<Row Tag="LOC_ABILITY_PHALANGITE_ANTI_CAVALRY_PREVIEW">
 			<Text>+{1_Amount} Braced Against Cavalry</Text>

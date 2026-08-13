@@ -14,23 +14,23 @@
 	</Types>
 	<Units>
 		<!--Phalangites: heavier, costlier infantry that fight in formation.-->
-		<Row UnitType="UNIT_PHALANGITE" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_UNIT_PHALANGITE_DESCRIPTION" Tier="2" Maintenance="2" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_FOOT" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
-		<Row UnitType="UNIT_PHALANGITE_2" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_UNIT_PHALANGITE_2_DESCRIPTION" Tier="3" Maintenance="3" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_FOOT" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
+		<Row UnitType="UNIT_PHALANGITE" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_UNIT_PHALANGITE_DESCRIPTION" Tier="2" Maintenance="3" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_FOOT" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
+		<Row UnitType="UNIT_PHALANGITE_2" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_UNIT_PHALANGITE_2_DESCRIPTION" Tier="3" Maintenance="4" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_FOOT" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
 		<!--Pezhetairoi: heavy companion cavalry. ZoneOfControl is the "exerts zone of control" requirement.-->
-		<Row UnitType="UNIT_PEZHETAIROI" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_UNIT_PEZHETAIROI_DESCRIPTION" Tier="2" Maintenance="4" BaseSightRange="2" BaseMoves="3" UnitMovementClass="UNIT_MOVEMENT_CLASS_MOUNTED" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
-		<Row UnitType="UNIT_PEZHETAIROI_2" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_UNIT_PEZHETAIROI_2_DESCRIPTION" Tier="3" Maintenance="5" BaseSightRange="2" BaseMoves="3" UnitMovementClass="UNIT_MOVEMENT_CLASS_MOUNTED" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
+		<Row UnitType="UNIT_PEZHETAIROI" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_UNIT_PEZHETAIROI_DESCRIPTION" Tier="2" Maintenance="5" BaseSightRange="2" BaseMoves="3" UnitMovementClass="UNIT_MOVEMENT_CLASS_MOUNTED" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
+		<Row UnitType="UNIT_PEZHETAIROI_2" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_UNIT_PEZHETAIROI_2_DESCRIPTION" Tier="3" Maintenance="6" BaseSightRange="2" BaseMoves="3" UnitMovementClass="UNIT_MOVEMENT_CLASS_MOUNTED" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
 	</Units>
 	<Unit_Stats>
 		<Row UnitType="UNIT_PHALANGITE" Combat="25"/>
 		<Row UnitType="UNIT_PHALANGITE_2" Combat="30"/>
-		<Row UnitType="UNIT_PEZHETAIROI" Combat="30"/>
-		<Row UnitType="UNIT_PEZHETAIROI_2" Combat="35"/>
+		<Row UnitType="UNIT_PEZHETAIROI" Combat="25"/>
+		<Row UnitType="UNIT_PEZHETAIROI_2" Combat="30"/>
 	</Unit_Stats>
 	<Unit_Costs>
-		<Row UnitType="UNIT_PHALANGITE" YieldType="YIELD_PRODUCTION" Cost="70"/>
-		<Row UnitType="UNIT_PHALANGITE_2" YieldType="YIELD_PRODUCTION" Cost="115"/>
-		<Row UnitType="UNIT_PEZHETAIROI" YieldType="YIELD_PRODUCTION" Cost="90"/>
-		<Row UnitType="UNIT_PEZHETAIROI_2" YieldType="YIELD_PRODUCTION" Cost="135"/>
+		<Row UnitType="UNIT_PHALANGITE" YieldType="YIELD_PRODUCTION" Cost="90"/>
+		<Row UnitType="UNIT_PHALANGITE_2" YieldType="YIELD_PRODUCTION" Cost="145"/>
+		<Row UnitType="UNIT_PEZHETAIROI" YieldType="YIELD_PRODUCTION" Cost="115"/>
+		<Row UnitType="UNIT_PEZHETAIROI_2" YieldType="YIELD_PRODUCTION" Cost="170"/>
 	</Unit_Costs>
 	<UnitUpgrades>
 		<Row Unit="UNIT_PHALANGITE" UpgradeUnit="UNIT_PHALANGITE_2"/>
@@ -99,7 +99,6 @@
 		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_ADJACENT_HOPLITE"/>
 		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_ADJACENT_PHALANGITE"/>
 		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_COMBAT_VS_CAVALRY"/>
-		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_SURROUNDED"/>
 		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_FLANK_VULNERABILITY"/>
 		<Row UnitAbilityType="ABILITY_PEZHETAIROI" ModifierId="PEZHETAIROI_MOD_IGNORE_ZOC"/>
 		<Row UnitAbilityType="ABILITY_PEZHETAIROI" ModifierId="PEZHETAIROI_MOD_MOVE_AFTER_ATTACK"/>
