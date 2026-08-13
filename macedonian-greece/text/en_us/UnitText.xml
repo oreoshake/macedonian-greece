@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<EnglishText>
+		<!-- Phalangite -->
+		<Row Tag="LOC_UNIT_PHALANGITE_NAME">
+			<Text>Phalangite</Text>
+		</Row>
+		<Row Tag="LOC_UNIT_PHALANGITE_BASE_DESCRIPTION">
+			<Text>Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to 2 or more enemy Units. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
+		</Row>
+		<Row Tag="LOC_UNIT_PHALANGITE_DESCRIPTION">
+			<Text>Tier 2 Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to 2 or more enemy Units. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
+		</Row>
+		<Row Tag="LOC_UNIT_PHALANGITE_2_DESCRIPTION">
+			<Text>Tier 3 Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. More expensive to maintain. +3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to 2 or more enemy Units. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite, and +2 against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP]. Suffers a heavier penalty when flanked.</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PHALANGITE_DESCRIPTION">
+			<Text>[BLIST][LI]+3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to 2 or more enemy Units.[LI]+2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to another Phalangite or a Hoplite.[LI]+2 [icon:NAR_REW_COMBAT] Combat Strength against [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP].[LI]Suffers a heavier flanking penalty when defending.[/BLIST]</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PHALANGITE_ADJACENT_PREVIEW">
+			<Text>+{1_Amount} Adjacent Phalangite</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PHALANGITE_SURROUNDED_PREVIEW">
+			<Text>+{1_Amount} Sarissa Wall</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PHALANGITE_ANTI_CAVALRY_PREVIEW">
+			<Text>+{1_Amount} Braced Against Cavalry</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PHALANGITE_FLANK_PREVIEW">
+			<Text>{1_Amount} Exposed Flank</Text>
+		</Row>
+
+		<Row Tag="LOC_ABILITY_PHALANX_SUPPORT_NAME">
+			<Text>Phalanx Support</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PHALANX_SUPPORT_DESCRIPTION">
+			<Text>+2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to a Phalangite.</Text>
+		</Row>
+
+		<!-- Pezhetairoi -->
+		<Row Tag="LOC_UNIT_PEZHETAIROI_NAME">
+			<Text>Pezhetairoi</Text>
+		</Row>
+		<Row Tag="LOC_UNIT_PEZHETAIROI_BASE_DESCRIPTION">
+			<Text>Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Unit[/TIP]. More expensive to maintain. Ignores [TIP:LOC_PEDIA_CONCEPTS_ZOC_TOOLTIP]Zone of Control[/TIP] while exerting its own, can move after attacking, does not lose [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when defending while [TIP:LOC_PEDIA_CONCEPTS_EMBARK_TOOLTIP]Embarked[/TIP], and strikes harder against flanked enemies.</Text>
+		</Row>
+		<Row Tag="LOC_UNIT_PEZHETAIROI_DESCRIPTION">
+			<Text>Tier 2 Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Unit[/TIP]. More expensive to maintain. Ignores [TIP:LOC_PEDIA_CONCEPTS_ZOC_TOOLTIP]Zone of Control[/TIP] while exerting its own, can move after attacking, does not lose [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when defending while [TIP:LOC_PEDIA_CONCEPTS_EMBARK_TOOLTIP]Embarked[/TIP], and strikes harder against flanked enemies.</Text>
+		</Row>
+		<Row Tag="LOC_UNIT_PEZHETAIROI_2_DESCRIPTION">
+			<Text>Tier 3 Macedonian Unique [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Unit[/TIP]. More expensive to maintain. Ignores [TIP:LOC_PEDIA_CONCEPTS_ZOC_TOOLTIP]Zone of Control[/TIP] while exerting its own, can move after attacking, does not lose [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when defending while [TIP:LOC_PEDIA_CONCEPTS_EMBARK_TOOLTIP]Embarked[/TIP], and strikes harder against flanked enemies.</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PEZHETAIROI_DESCRIPTION">
+			<Text>[BLIST][LI]Exerts [TIP:LOC_PEDIA_CONCEPTS_ZOC_TOOLTIP]Zone of Control[/TIP] and ignores enemy Zone of Control.[LI]Can move after attacking.[LI]Does not lose [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when defending while [TIP:LOC_PEDIA_CONCEPTS_EMBARK_TOOLTIP]Embarked[/TIP].[LI]+5 [icon:NAR_REW_COMBAT] Combat Strength when attacking an enemy that is flanked by other friendly units.[LI]Increased flanking bonus when attacking.[/BLIST]</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PEZHETAIROI_FLANKING_PREVIEW">
+			<Text>+{1_Amount}% Companion Charge</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PEZHETAIROI_FLANKED_TARGET_PREVIEW">
+			<Text>+{1_Amount} Hammer and Anvil</Text>
+		</Row>
+		<Row Tag="LOC_ABILITY_PEZHETAIROI_EMBARKED_PREVIEW">
+			<Text>+{1_Amount} Seaborne Companions</Text>
+		</Row>
+	</EnglishText>
+</Database>

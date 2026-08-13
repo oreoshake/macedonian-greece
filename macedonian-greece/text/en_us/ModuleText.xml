@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<EnglishText>
+		<Row Tag="LOC_MODULE_MACEDONIAN_GREECE_NAME">
+			<Text>Macedonian Greece</Text>
+		</Row>
+		<Row Tag="LOC_MODULE_MACEDONIAN_GREECE_DESCRIPTION">
+			<Text>Adds Macedonian Greece, an Antiquity civilization with three unique units: the Hoplite, the Phalangite and the Pezhetairoi. Vanilla Greece is left unchanged and remains separately playable.[N][N]Known limitation: mods cannot add 3D unit art, so the Phalangite and Pezhetairoi borrow the Spearman and Numidian Cavalry models on the map. The large unit portrait in the unit panel is blank for them, as the game renders that from a model looked up by unit type. This is cosmetic only and does not affect gameplay.</Text>
+		</Row>
+		<Row Tag="LOC_MODULE_MACEDONIAN_GREECE_AUTHORS">
+			<Text>Neil Matatall</Text>
+		</Row>
+	</EnglishText>
+</Database>

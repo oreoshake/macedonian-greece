@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<ProgressionTreeNodeUnlocks>
+		<!--Tier 2 uniques land on the same techs as the base units they sit beside.-->
+		<Row ProgressionTreeNodeType="NODE_TECH_AQ_BRONZE_WORKING" TargetKind="KIND_UNIT" TargetType="UNIT_PHALANGITE" UnlockDepth="1" RequiredTraitType="TRAIT_MACEDON"/>
+		<Row ProgressionTreeNodeType="NODE_TECH_AQ_WHEEL" TargetKind="KIND_UNIT" TargetType="UNIT_PEZHETAIROI" UnlockDepth="1" RequiredTraitType="TRAIT_MACEDON"/>
+		<!--Tier 3 uniques unlock alongside Phalanx and Horseman.-->
+		<Row ProgressionTreeNodeType="NODE_TECH_AQ_IRON_WORKING" TargetKind="KIND_UNIT" TargetType="UNIT_PHALANGITE_2" UnlockDepth="1" RequiredTraitType="TRAIT_MACEDON"/>
+		<Row ProgressionTreeNodeType="NODE_TECH_AQ_IRON_WORKING" TargetKind="KIND_UNIT" TargetType="UNIT_PEZHETAIROI_2" UnlockDepth="1" RequiredTraitType="TRAIT_MACEDON"/>
+	</ProgressionTreeNodeUnlocks>
+</Database>
