@@ -59,15 +59,6 @@
 		<String context="Preview">LOC_ABILITY_PHALANGITE_ADJACENT_PREVIEW</String>
 	</Modifier>
 
-	<!-- The sarissa wall: a phalanx presenting its front to a crowd only gets deadlier.
-	     Effect grants the bonus when adjacent to 2 or more enemy units (same effect the
-	     Colada & Tizona memento and the Gusa use). Deliberately paired with the flanking
-	     weakness below - strong head-on against numbers, brittle once taken in the side. -->
-	<Modifier id="PHALANGITE_MOD_SURROUNDED" collection="COLLECTION_OWNER" effect="EFFECT_ADJUST_UNIT_COMBAT_STRENGTH_MULTIPLE_ADJACENT_ENEMIES_MODIFIER">
-		<Argument name="Amount">3</Argument>
-		<String context="Preview">LOC_ABILITY_PHALANGITE_SURROUNDED_PREVIEW</String>
-	</Modifier>
-
 	<!-- A phalanx that is taken in the flank folds. The engine's flanking value is not
 	     exposed as a global parameter and EFFECT_GRANT_COMBAT_ADJACENCY is only a boolean
 	     enable, so the doubled penalty is expressed as an additional flat -2 to flank

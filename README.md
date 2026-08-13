@@ -14,23 +14,46 @@ the Odeon and Parthenon, the Greek traditions and the Hoplite, and is not tied t
 `CIVILIZATION_GREECE`. Inheriting it gives Macedon that entire kit without duplicating a
 single row, so `TRAIT_MACEDON` carries only the two new units.
 
+## Civilization ability
+
+**Forced March** — +1 Movement for Army Commanders, while they have Units packed into them.
+
+Macedon inherits Greece's unique *content* but deliberately **not** Greece's ability. It does
+not have `TRAIT_GREECE_ABILITY`, so it gets no Demokratia: no influence per endeavor, no
+culture from sanctions or projects, no city-state tourism and no +30% wonder production.
+
+That is a balance decision. Carrying Greece's full kit *and* two extra unique units made the
+civ clearly overtuned, and Macedon under Philip and Alexander was a monarchy rather than an
+Athenian democracy. Forced March replaces it with something deliberately modest that suits
+Alexander's campaigns and adds mobility rather than raw combat strength.
+
+This was first written as +1 Army Commander unit capacity, which turned out to be worthless:
+commander capacity is capped at 6 engine-side, with no data table exposing it, so the bonus was
+swallowed entirely once a player took the Logistics promotion. Movement has no such ceiling.
+
+`EFFECT_ARMY_ADJUST_MOVEMENT_RATE` adjusts the *army's* movement, so the bonus applies only
+while units are packed into the Commander — a lone Commander moves at its own rate. The base
+game words its equivalent tradition as "Movement for Fleets and Armies" for the same reason.
+
+The unique buildings and the Acropolis quarter are kept. They are gated on `TRAIT_GREECE` —
+the same trait that grants the Hoplite — so removing them would mean giving up one of the three
+unique units, unless those three base-game rows are re-gated onto a new Greece-only trait.
+
 ## Units
 
 | Unit | Tier | Combat | Cost | Maint. | Replaces |
 |---|---|---|---|---|---|
 | Hoplite | 1–3 | 20/25/30 | — | — | inherited from Greece, unchanged |
-| Phalangite | 2 | 25 | 70 | 2 | *nothing — additive* |
-| Phalangite II | 3 | 30 | 115 | 3 | *nothing — additive* |
-| Pezhetairoi | 2 | 30 | 90 | 4 | Chariot |
-| Pezhetairoi II | 3 | 35 | 135 | 5 | Horseman |
+| Phalangite | 2 | 25 | 90 | 3 | *nothing — additive* |
+| Phalangite II | 3 | 30 | 145 | 4 | *nothing — additive* |
+| Pezhetairoi | 2 | 25 | 115 | 5 | Chariot |
+| Pezhetairoi II | 3 | 30 | 170 | 6 | Horseman |
 
 The Hoplite already occupies the whole infantry replace chain (Warrior → Spearman → Phalanx),
 so the Phalangite is deliberately additive. That is what lets Macedon field all three at once.
 
-**Phalangite** — +2 when adjacent to a Phalangite or a Hoplite; +2 against Cavalry; +3 when
-adjacent to 2 or more enemy Units ("Sarissa Wall"); suffers a heavier flanking penalty when
-defending. The last two are paired on purpose: the phalanx grows stronger facing a crowd
-head-on but folds when taken in the side.
+**Phalangite** — +2 when adjacent to a Phalangite or a Hoplite; +2 against Cavalry; suffers a heavier flanking penalty when
+defending.
 
 **Pezhetairoi** — exerts Zone of Control and ignores enemy Zone of Control; can move after
 attacking; does not lose Combat Strength defending while embarked; +5 attacking an enemy that
@@ -72,9 +95,14 @@ in the shipped files, so this cannot be fixed with data. It is fixable with a UI
 Everything else is unaffected: map flags, unit tooltips, the tech tree, the Civilopedia and all
 rules text use the mod's own generated icons and display correctly.
 
-### Civilization crest and panel background are blank
+### One civ background lookup is blank
 
-The shell derives these two assets by hardcoded string convention from the civilization type:
+The civilization crest and the loading/card backgrounds **are** supplied by the mod, through
+`IconDefinitions` contexts `DEFAULT`, `BACKGROUND` (1080 and 720) and `BACKGROUND_VERT` — the
+same contexts the base game declares for every civ.
+
+One backdrop lookup still cannot be reached. The shell derives it by hardcoded string
+convention from the civilization type:
 
 ```js
 // core/ui/utilities/utilities-image.js:352
@@ -83,8 +111,12 @@ url('blp:civ_sym_${civName.split("CIVILIZATION_").pop().toLowerCase()}')
 `bg-panel-${civId.replace("CIVILIZATION_", "").toLowerCase()}`
 ```
 
-Those lookups bypass the icon database entirely, so no `IconDefinitions` row can redirect them.
+That lookup bypasses the icon database entirely, so no `IconDefinitions` row can redirect it.
 The base game's own "Random" entry is blank for exactly the same reason.
+
+The generated civ art is abstract — a gradient with a Vergina Sun watermark and faint sarissa
+shafts — rather than the painted scenes Firaxis ships. It reads as deliberate rather than
+missing, and `tools/generate-icons.py` regenerates it if you want to change it.
 
 ### Deviations from the spec
 

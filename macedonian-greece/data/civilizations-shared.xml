@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Database>
+	<Types>
+		<Row Type="TRAIT_MACEDON_ABILITY" Kind="KIND_TRAIT" />
+	</Types>
+	<Traits>
+		<Row TraitType="TRAIT_MACEDON_ABILITY" Name="LOC_TRAIT_MACEDON_ABILITY_NAME" Description="LOC_TRAIT_MACEDON_ABILITY_DESCRIPTION" InternalOnly="true" />
+	</Traits>
 	<Civilizations>
 		<!-- Full Civs -->
 		<Row CivilizationType="CIVILIZATION_MACEDON" Name="LOC_CIVILIZATION_MACEDON_NAME" FullName="LOC_CIVILIZATION_MACEDON_FULLNAME" Description="LOC_CIVILIZATION_MACEDON_DESCRIPTION" Adjective="LOC_CIVILIZATION_MACEDON_ADJECTIVE" StartingCivilizationLevelType="CIVILIZATION_LEVEL_FULL_CIV" ApexAge="AGE_ANTIQUITY" CapitalName="LOC_CITY_NAME_MACEDON1" RandomCityNameDepth="10" />
@@ -15,7 +21,10 @@
 		     CIVILIZATION_GREECE. Inheriting it gives Macedon that whole kit without
 		     duplicating any of it, and leaves vanilla Greece untouched. -->
 		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_GREECE" />
-		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_GREECE_ABILITY" />
+		<!-- Deliberately NOT TRAIT_GREECE_ABILITY. Macedon inherits Greece's unique content
+		     but not Demokratia: it was a monarchy rather than an Athenian democracy, and
+		     carrying Greece's ability on top of three unique units made the civ overtuned. -->
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_MACEDON_ABILITY" />
 		<!-- TRAIT_MACEDON carries only the Phalangite and the Pezhetairoi. -->
 		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_MACEDON" />
 		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_ATTRIBUTE_MILITARISTIC" />

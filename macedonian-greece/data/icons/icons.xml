@@ -25,6 +25,27 @@
 			<ID>CIVILIZATION_MACEDON</ID>
 			<Path>fs://game/macedonian-greece/texture/civ_sym_macedon.png</Path>
 		</Row>
+		<!--Civ background art. Same contexts the base game declares for every civilization:
+		    BACKGROUND at two sizes for loading screens, BACKGROUND_VERT for the tall card in
+		    the civ picker. These go through IconDefinitions, unlike the hardcoded
+		    blp:bg-panel-<civ> lookup, so they can be supplied by a mod.-->
+		<Row>
+			<ID>CIVILIZATION_MACEDON</ID>
+			<Context>BACKGROUND</Context>
+			<Path>fs://game/macedonian-greece/texture/lsbg_macedon_1080.png</Path>
+			<IconSize>1080</IconSize>
+		</Row>
+		<Row>
+			<ID>CIVILIZATION_MACEDON</ID>
+			<Context>BACKGROUND</Context>
+			<Path>fs://game/macedonian-greece/texture/lsbg_macedon_720.png</Path>
+			<IconSize>720</IconSize>
+		</Row>
+		<Row>
+			<ID>CIVILIZATION_MACEDON</ID>
+			<Context>BACKGROUND_VERT</Context>
+			<Path>fs://game/macedonian-greece/texture/cg_macedon_vert.png</Path>
+		</Row>
 		<!--Inline text icons.-->
 		<Row ID="UNIT_PHALANGITE" Context="FONTICON" IconSize="64" Path="fs://game/macedonian-greece/texture/fi_unit_phalangite_64.png" />
 		<Row ID="UNIT_PHALANGITE_2" Context="FONTICON" IconSize="64" Path="fs://game/macedonian-greece/texture/fi_unit_phalangite_64.png" />
