@@ -88,6 +88,33 @@ def vergina(px, rays=16):
     circle(d, cx, cy, 0.085, px, 255)
     return finish(m, px)
 
+def civ_backdrop(w, h):
+    """Civ background art: deep gradient, large Vergina Sun watermark, sarissa rays.
+    Deliberately abstract - procedural art cannot match Firaxis' painted civ backdrops,
+    but it reads as intentional rather than missing."""
+    bg = Image.new("RGB", (w, h))
+    d = ImageDraw.Draw(bg)
+    for y in range(h):
+        t = y / (h - 1)
+        # deep navy at the top easing into a warm bronze floor
+        d.line([(0, y), (w, y)],
+               fill=(int(14 + 52*t*t), int(18 + 40*t*t), int(30 + 26*t*t)))
+    # sarissa hint: faint diagonal shafts
+    shafts = Image.new("L", (w, h), 0)
+    sd = ImageDraw.Draw(shafts)
+    step = max(w, h) // 9
+    for i in range(-h, w + h, step):
+        sd.line([(i, h), (i + int(h * 0.42), 0)], fill=16, width=max(2, w // 420))
+    bg.paste(Image.new("RGB", (w, h), (226, 198, 140)), (0, 0), shafts)
+    # Vergina Sun watermark, centred and generously sized
+    side = int(min(w, h) * 0.82)
+    sun = vergina(512).resize((side, side), Image.LANCZOS)
+    a = sun.split()[3].point(lambda v: int(v * 0.16))
+    tint = Image.new("RGBA", sun.size, (231, 193, 106, 0))
+    tint.putalpha(a)
+    bg.paste(tint, ((w - side)//2, (h - side)//2), tint)
+    return bg
+
 def panel_bg(w=1024, h=1024):
     """Dark civ backdrop with a large, faint Vergina Sun watermark."""
     bg = Image.new("RGB", (w, h), (16, 20, 30))
@@ -122,3 +149,9 @@ _bg = panel_bg()
 for n in ("bg_panel_macedon.png", "bg-panel-macedon.png"):
     _bg.save(os.path.join(OUT, n))
     print("wrote", n, _bg.size)
+for name, w, h in (("lsbg_macedon_1080.png", 1920, 1080),
+                   ("lsbg_macedon_720.png", 1280, 720),
+                   ("cg_macedon_vert.png", 768, 1152)):
+    img = civ_backdrop(w, h)
+    img.save(os.path.join(OUT, name))
+    print("wrote", name, img.size)
