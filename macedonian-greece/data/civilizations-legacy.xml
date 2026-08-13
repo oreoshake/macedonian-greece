@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<Types>
+		<!-- Major Civs -->
+		<Row Type="TRAIT_MACEDON" Kind="KIND_TRAIT"/>
+		<Row Type="CIVILIZATION_MACEDON" Kind="KIND_CIVILIZATION"/>
+	</Types>
+	<LegacyCivilizations>
+		<!-- Full Civs -->
+		<Row CivilizationType="CIVILIZATION_MACEDON" Name="LOC_CIVILIZATION_MACEDON_NAME" FullName="LOC_CIVILIZATION_MACEDON_FULLNAME" Adjective="LOC_CIVILIZATION_MACEDON_ADJECTIVE" Age="AGE_ANTIQUITY"/>
+	</LegacyCivilizations>
+	<LegacyCivilizationTraits>
+		<!-- TRAIT_GREECE is inherited so that Macedon carries Greece's unique kit
+		     (civics tree, Acropolis, Odeon, Parthenon, traditions, Hoplite) across
+		     age transitions exactly as Greece does. TRAIT_MACEDON adds only the
+		     Phalangite and Pezhetairoi. -->
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_GREECE"/>
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_MACEDON"/>
+	</LegacyCivilizationTraits>
+	<Traits>
+		<Row TraitType="TRAIT_MACEDON" InternalOnly="true"/>
+	</Traits>
+</Database>

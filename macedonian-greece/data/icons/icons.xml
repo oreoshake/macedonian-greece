@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Database>
+	<IconDefinitions>
+		<!--Icons are generated art shipped with the mod (see tools/generate-icons.py) and
+		    imported via ImportFiles, so they resolve through fs://game/macedonian-greece/texture/ rather than through
+		    a BLP package. Reusing another unit's blp: flag left these entries blank in the
+		    production and tech panels.-->
+		<Row>
+			<ID>UNIT_PHALANGITE</ID>
+			<Path>fs://game/macedonian-greece/texture/unitflag_phalangite.png</Path>
+		</Row>
+		<Row>
+			<ID>UNIT_PHALANGITE_2</ID>
+			<Path>fs://game/macedonian-greece/texture/unitflag_phalangite.png</Path>
+		</Row>
+		<Row>
+			<ID>UNIT_PEZHETAIROI</ID>
+			<Path>fs://game/macedonian-greece/texture/unitflag_pezhetairoi.png</Path>
+		</Row>
+		<Row>
+			<ID>UNIT_PEZHETAIROI_2</ID>
+			<Path>fs://game/macedonian-greece/texture/unitflag_pezhetairoi.png</Path>
+		</Row>
+		<Row>
+			<ID>CIVILIZATION_MACEDON</ID>
+			<Path>fs://game/macedonian-greece/texture/civ_sym_macedon.png</Path>
+		</Row>
+		<!--Inline text icons.-->
+		<Row ID="UNIT_PHALANGITE" Context="FONTICON" IconSize="64" Path="fs://game/macedonian-greece/texture/fi_unit_phalangite_64.png" />
+		<Row ID="UNIT_PHALANGITE_2" Context="FONTICON" IconSize="64" Path="fs://game/macedonian-greece/texture/fi_unit_phalangite_64.png" />
+		<Row ID="UNIT_PEZHETAIROI" Context="FONTICON" IconSize="64" Path="fs://game/macedonian-greece/texture/fi_unit_pezhetairoi_64.png" />
+		<Row ID="UNIT_PEZHETAIROI_2" Context="FONTICON" IconSize="64" Path="fs://game/macedonian-greece/texture/fi_unit_pezhetairoi_64.png" />
+	</IconDefinitions>
+</Database>

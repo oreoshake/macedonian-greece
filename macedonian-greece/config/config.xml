@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<Civilizations>
+		<Row Domain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" CivilizationName="LOC_CIVILIZATION_MACEDON_NAME" CivilizationFullName="LOC_CIVILIZATION_MACEDON_FULLNAME" CivilizationDescription="LOC_CIVILIZATION_MACEDON_DESCRIPTION" CivilizationIcon="civ_sym_macedon.png" CivilizationIntroText="LOC_LOADING_CIV_INTRO_TEXT_GREECE"/>
+	</Civilizations>
+	<CivilizationItems>
+		<!-- Unique Ability: inherited from Greece along with TRAIT_GREECE_ABILITY. -->
+		<Row CivilizationDomain="AntiquityAgeCivilizations" AgeType="AGE_ANTIQUITY" CivilizationType="CIVILIZATION_MACEDON" Type="TRAIT_GREECE_ABILITY" Kind="KIND_TRAIT" Name="LOC_TRAIT_GREECE_ABILITY_NAME" Description="LOC_TRAIT_GREECE_ABILITY_DESCRIPTION"/>
+		<!-- Unique Units: all three, which is the point of the mod. -->
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" Type="UNIT_HOPLITE" Kind="KIND_UNIT" Name="LOC_UNIT_HOPLITE_NAME" Description="LOC_UNIT_HOPLITE_BASE_DESCRIPTION" Icon="ICON_UNIT_HOPLITE"/>
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" Type="UNIT_PHALANGITE" Kind="KIND_UNIT" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_UNIT_PHALANGITE_BASE_DESCRIPTION" Icon="UNIT_PHALANGITE"/>
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" Type="UNIT_PEZHETAIROI" Kind="KIND_UNIT" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_UNIT_PEZHETAIROI_BASE_DESCRIPTION" Icon="UNIT_PEZHETAIROI"/>
+		<!-- Unique Infrastructure: the Acropolis kit, inherited via TRAIT_GREECE. -->
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" Type="QUARTER_ACROPOLIS" Kind="KIND_QUARTER" Name="LOC_QUARTER_ACROPOLIS_NAME" Description="LOC_QUARTER_ACROPOLIS_DESCRIPTION" Icon="city_uniquequarter"/>
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" Type="BUILDING_ODEON" Kind="KIND_BUILDING" Name="LOC_BUILDING_ODEON_NAME" Description="LOC_BUILDING_ODEON_DESCRIPTION" Icon="ICON_BUILDING_ODEON"/>
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" Type="BUILDING_PARTHENON" Kind="KIND_BUILDING" Name="LOC_BUILDING_PARTHENON_NAME" Description="LOC_BUILDING_PARTHENON_DESCRIPTION" Icon="ICON_BUILDING_PARTHENON"/>
+	</CivilizationItems>
+	<CivilizationTags>
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" TagType="TAG_TRAIT_MILITARISTIC"/>
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" TagType="TAG_TRAIT_CULTURAL"/>
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" TagType="TAG_APEX_AGE_ANTIQUITY"/>
+	</CivilizationTags>
+	<LeaderCivilizationBias>
+		<!--This is the table used for UI, the AI uses LeaderCivPriorities in civilizations-shared.xml-->
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" LeaderDomain="StandardLeaders" LeaderType="LEADER_ALEXANDER" Bias="4" ReasonType="LOC_UNLOCK_PLAY_AS_ALEXANDER_MACEDON_TOOLTIP" ChoiceType="LOC_CREATE_GAME_HISTORICAL_CHOICE" />
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" LeaderDomain="StandardLeaders" LeaderType="LEADER_AUGUSTUS" Bias="2" ReasonType="LOC_UNLOCK_PLAY_AS_AUGUSTUS_MACEDON_TOOLTIP" ChoiceType="LOC_CREATE_GAME_STRATEGIC_CHOICE" />
+		<Row CivilizationDomain="AntiquityAgeCivilizations" CivilizationType="CIVILIZATION_MACEDON" LeaderDomain="StandardLeaders" LeaderType="LEADER_MACHIAVELLI" Bias="1" ReasonType="LOC_UNLOCK_PLAY_AS_MACHIAVELLI_MACEDON_TOOLTIP" ChoiceType="LOC_CREATE_GAME_GEOGRAPHIC_CHOICE" />
+	</LeaderCivilizationBias>
+</Database>

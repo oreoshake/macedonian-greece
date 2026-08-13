@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<Civilizations>
+		<!-- Full Civs -->
+		<Row CivilizationType="CIVILIZATION_MACEDON" Name="LOC_CIVILIZATION_MACEDON_NAME" FullName="LOC_CIVILIZATION_MACEDON_FULLNAME" Description="LOC_CIVILIZATION_MACEDON_DESCRIPTION" Adjective="LOC_CIVILIZATION_MACEDON_ADJECTIVE" StartingCivilizationLevelType="CIVILIZATION_LEVEL_FULL_CIV" ApexAge="AGE_ANTIQUITY" CapitalName="LOC_CITY_NAME_MACEDON1" RandomCityNameDepth="10" />
+	</Civilizations>
+	<CivilizationFavoredWonders>
+		<Row CivilizationType="CIVILIZATION_MACEDON" FavoredWonderType="WONDER_ORACLE" FavoredWonderName="LOC_WONDER_ORACLE_NAME" />
+	</CivilizationFavoredWonders>
+	<CivilizationTraits>
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_ANTIQUITY_CIV" />
+		<!-- TRAIT_GREECE is a pure content key in the base game: it gates the Greek
+		     civics tree, the Acropolis quarter, the Odeon and Parthenon, the Greek
+		     traditions and the Hoplite tech unlocks, and is not tied to
+		     CIVILIZATION_GREECE. Inheriting it gives Macedon that whole kit without
+		     duplicating any of it, and leaves vanilla Greece untouched. -->
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_GREECE" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_GREECE_ABILITY" />
+		<!-- TRAIT_MACEDON carries only the Phalangite and the Pezhetairoi. -->
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_MACEDON" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_ATTRIBUTE_MILITARISTIC" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_ATTRIBUTE_MILITARISTIC_TOT_EX" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_ATTRIBUTE_MILITARISTIC_TOT_MO" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_ATTRIBUTE_CULTURAL" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_ATTRIBUTE_CULTURAL_TOT_EX" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" TraitType="TRAIT_ATTRIBUTE_CULTURAL_TOT_MO" />
+	</CivilizationTraits>
+	<LeaderCivPriorities>
+		<!--This is the table used for AI, the UI uses LeaderCivilizationBias in config.xml-->
+		<Row Leader="LEADER_ALEXANDER" Civilization="CIVILIZATION_MACEDON" Priority="1" />
+		<Row Leader="LEADER_AUGUSTUS" Civilization="CIVILIZATION_MACEDON" Priority="2" />
+		<Row Leader="LEADER_HIMIKO" Civilization="CIVILIZATION_MACEDON" Priority="2" />
+		<Row Leader="LEADER_MACHIAVELLI" Civilization="CIVILIZATION_MACEDON" Priority="2" />
+	</LeaderCivPriorities>
+	<CityNames>
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON1" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON2" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON3" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON4" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON5" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON6" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON7" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON8" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON9" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON10" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON11" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON12" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON13" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON14" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON15" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON16" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON17" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON18" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON19" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" CityName="LOC_CITY_NAME_MACEDON20" />
+	</CityNames>
+	<StartBiasBiomes>
+		<Row CivilizationType="CIVILIZATION_MACEDON" BiomeType="BIOME_GRASSLAND" Score="5" />
+	</StartBiasBiomes>
+	<StartBiasTerrains>
+		<Row CivilizationType="CIVILIZATION_MACEDON" TerrainType="TERRAIN_HILL" Score="15" />
+	</StartBiasTerrains>
+	<VisArt_CivilizationBuildingCultures>
+		<Row CivilizationType="CIVILIZATION_MACEDON" BuildingCulture="BUILDING_CULTURE_MED" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" BuildingCulture="BUILDING_CULTURE_MED_ANT" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" BuildingCulture="BUILDING_CULTURE_MED_EXP" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" BuildingCulture="BUILDING_CULTURE_SAM_MOD" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" BuildingCulture="ANT_STONE" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" BuildingCulture="EXP_STONE" />
+		<Row CivilizationType="CIVILIZATION_MACEDON" BuildingCulture="MOD_STONE" />
+	</VisArt_CivilizationBuildingCultures>
+	<VisArt_CivilizationUnitCultures>
+		<Row CivilizationType="CIVILIZATION_MACEDON" UnitCulture="Med" />
+	</VisArt_CivilizationUnitCultures>
+	<AiListTypes>
+		<Row ListType="Macedon Unit Biases" />
+		<Row ListType="Macedon Government Bias" />
+		<Row ListType="Macedon Settle Plot Conditions" />
+	</AiListTypes>
+	<AiLists>
+		<Row ListType="Macedon Unit Biases" LeaderType="TRAIT_MACEDON" System="UnitBiases" />
+		<Row ListType="Macedon Government Bias" LeaderType="TRAIT_MACEDON" System="GovernmentBiases" />
+		<Row ListType="Macedon Settle Plot Conditions" LeaderType="TRAIT_MACEDON" System="SettlementPlotEvaluations" />
+	</AiLists>
+	<AiFavoredItems>
+		<Row ListType="Macedon Unit Biases" Item="UNIT_PHALANGITE" Value="50" />
+		<Row ListType="Macedon Unit Biases" Item="UNIT_PHALANGITE_2" Value="50" />
+		<Row ListType="Macedon Unit Biases" Item="UNIT_PEZHETAIROI" Value="50" />
+		<Row ListType="Macedon Unit Biases" Item="UNIT_PEZHETAIROI_2" Value="50" />
+		<Row ListType="Macedon Government Bias" Item="GOVERNMENT_DESPOTISM" Value="25" />
+		<Row ListType="Macedon Settle Plot Conditions" Item="Specific Terrain" Value="2" StringVal="TERRAIN_HILL" TooltipString="LOC_SETTLEMENT_RECOMMENDATION_TERRAIN" />
+	</AiFavoredItems>
+</Database>

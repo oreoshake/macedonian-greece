@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<RequirementSets>
+		<Row RequirementSetId="REQSET_PLAYER_IS_MACEDON" RequirementSetType="REQUIREMENTSET_TEST_ALL" />
+	</RequirementSets>
+	<RequirementSetRequirements>
+		<Row RequirementSetId="REQSET_PLAYER_IS_MACEDON" RequirementId="REQ_PLAYER_HAS_TRAIT_MACEDON" />
+	</RequirementSetRequirements>
+	<Requirements>
+		<Row RequirementId="REQ_PLAYER_HAS_TRAIT_MACEDON" RequirementType="REQUIREMENT_PLAYER_HAS_CIVILIZATION_OR_LEADER_TRAIT" />
+	</Requirements>
+	<RequirementArguments>
+		<Row RequirementId="REQ_PLAYER_HAS_TRAIT_MACEDON" Name="TraitType" Value="TRAIT_MACEDON" />
+	</RequirementArguments>
+</Database>

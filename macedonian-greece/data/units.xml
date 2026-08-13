@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<Types>
+		<!--Civ Unique Military-->
+		<Row Type="UNIT_PHALANGITE" Kind="KIND_UNIT"/>
+		<Row Type="UNIT_PHALANGITE_2" Kind="KIND_UNIT"/>
+		<Row Type="UNIT_PEZHETAIROI" Kind="KIND_UNIT"/>
+		<Row Type="UNIT_PEZHETAIROI_2" Kind="KIND_UNIT"/>
+		<!--Civ Unique Abilities-->
+		<Row Type="ABILITY_PHALANGITE" Kind="KIND_ABILITY"/>
+		<Row Type="ABILITY_PEZHETAIROI" Kind="KIND_ABILITY"/>
+		<Row Type="ABILITY_PEZHETAIROI_2" Kind="KIND_ABILITY"/>
+		<Row Type="ABILITY_PHALANX_SUPPORT" Kind="KIND_ABILITY"/>
+	</Types>
+	<Units>
+		<!--Phalangites: heavier, costlier infantry that fight in formation.-->
+		<Row UnitType="UNIT_PHALANGITE" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_UNIT_PHALANGITE_DESCRIPTION" Tier="2" Maintenance="2" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_FOOT" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
+		<Row UnitType="UNIT_PHALANGITE_2" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_UNIT_PHALANGITE_2_DESCRIPTION" Tier="3" Maintenance="3" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_FOOT" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
+		<!--Pezhetairoi: heavy companion cavalry. ZoneOfControl is the "exerts zone of control" requirement.-->
+		<Row UnitType="UNIT_PEZHETAIROI" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_UNIT_PEZHETAIROI_DESCRIPTION" Tier="2" Maintenance="4" BaseSightRange="2" BaseMoves="3" UnitMovementClass="UNIT_MOVEMENT_CLASS_MOUNTED" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
+		<Row UnitType="UNIT_PEZHETAIROI_2" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_UNIT_PEZHETAIROI_2_DESCRIPTION" Tier="3" Maintenance="5" BaseSightRange="2" BaseMoves="3" UnitMovementClass="UNIT_MOVEMENT_CLASS_MOUNTED" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" TraitType="TRAIT_MACEDON"/>
+	</Units>
+	<Unit_Stats>
+		<Row UnitType="UNIT_PHALANGITE" Combat="25"/>
+		<Row UnitType="UNIT_PHALANGITE_2" Combat="30"/>
+		<Row UnitType="UNIT_PEZHETAIROI" Combat="30"/>
+		<Row UnitType="UNIT_PEZHETAIROI_2" Combat="35"/>
+	</Unit_Stats>
+	<Unit_Costs>
+		<Row UnitType="UNIT_PHALANGITE" YieldType="YIELD_PRODUCTION" Cost="70"/>
+		<Row UnitType="UNIT_PHALANGITE_2" YieldType="YIELD_PRODUCTION" Cost="115"/>
+		<Row UnitType="UNIT_PEZHETAIROI" YieldType="YIELD_PRODUCTION" Cost="90"/>
+		<Row UnitType="UNIT_PEZHETAIROI_2" YieldType="YIELD_PRODUCTION" Cost="135"/>
+	</Unit_Costs>
+	<UnitUpgrades>
+		<Row Unit="UNIT_PHALANGITE" UpgradeUnit="UNIT_PHALANGITE_2"/>
+		<Row Unit="UNIT_PEZHETAIROI" UpgradeUnit="UNIT_PEZHETAIROI_2"/>
+	</UnitUpgrades>
+	<UnitReplaces>
+		<!--The Hoplite already occupies the whole infantry replace chain
+		    (Warrior/Spearman/Phalanx), so the Phalangite is additive and replaces nothing.
+		    That is what lets Macedon field all three unique units at once.-->
+		<Row CivUniqueUnitType="UNIT_PEZHETAIROI" ReplacesUnitType="UNIT_CHARIOT"/>
+		<Row CivUniqueUnitType="UNIT_PEZHETAIROI_2" ReplacesUnitType="UNIT_HORSEMAN"/>
+	</UnitReplaces>
+	<Tags>
+		<Row Tag="UNIT_CLASS_PHALANGITE" Category="UNIT_CLASS"/>
+		<Row Tag="UNIT_CLASS_PEZHETAIROI" Category="UNIT_CLASS"/>
+	</Tags>
+	<TypeTags>
+		<!--Phalangites deliberately do NOT carry UNIT_CLASS_HOPLITE. Borrowing that tag made
+		    the base game's modifier fire, which always reads "+2 Adjacent Hoplite" even when
+		    the neighbour is a Phalangite. Instead each adjacency has its own modifier below
+		    so the combat breakdown names the unit that is actually standing there.-->
+		<Row Type="UNIT_PHALANGITE" Tag="UNIT_CLASS_COMBAT"/>
+		<Row Type="UNIT_PHALANGITE" Tag="UNIT_CLASS_MELEE"/>
+		<Row Type="UNIT_PHALANGITE" Tag="UNIT_CLASS_INFANTRY"/>
+		<Row Type="UNIT_PHALANGITE" Tag="UNIT_CLASS_PHALANGITE"/>
+		<Row Type="UNIT_PHALANGITE" Tag="UNIT_CLASS_UNIQUE"/>
+		<Row Type="UNIT_PHALANGITE_2" Tag="UNIT_CLASS_COMBAT"/>
+		<Row Type="UNIT_PHALANGITE_2" Tag="UNIT_CLASS_MELEE"/>
+		<Row Type="UNIT_PHALANGITE_2" Tag="UNIT_CLASS_INFANTRY"/>
+		<Row Type="UNIT_PHALANGITE_2" Tag="UNIT_CLASS_PHALANGITE"/>
+		<Row Type="UNIT_PHALANGITE_2" Tag="UNIT_CLASS_ELITE_INFANTRY"/>
+		<Row Type="UNIT_PHALANGITE_2" Tag="UNIT_CLASS_UNIQUE"/>
+		<Row Type="UNIT_PEZHETAIROI" Tag="UNIT_CLASS_COMBAT"/>
+		<Row Type="UNIT_PEZHETAIROI" Tag="UNIT_CLASS_MOUNTED"/>
+		<Row Type="UNIT_PEZHETAIROI" Tag="UNIT_CLASS_CAVALRY"/>
+		<Row Type="UNIT_PEZHETAIROI" Tag="UNIT_CLASS_PEZHETAIROI"/>
+		<Row Type="UNIT_PEZHETAIROI" Tag="UNIT_CLASS_UNIQUE"/>
+		<Row Type="UNIT_PEZHETAIROI_2" Tag="UNIT_CLASS_COMBAT"/>
+		<Row Type="UNIT_PEZHETAIROI_2" Tag="UNIT_CLASS_MOUNTED"/>
+		<Row Type="UNIT_PEZHETAIROI_2" Tag="UNIT_CLASS_CAVALRY"/>
+		<Row Type="UNIT_PEZHETAIROI_2" Tag="UNIT_CLASS_PEZHETAIROI"/>
+		<Row Type="UNIT_PEZHETAIROI_2" Tag="UNIT_CLASS_ELITE_CAVALRY"/>
+		<Row Type="UNIT_PEZHETAIROI_2" Tag="UNIT_CLASS_UNIQUE"/>
+	</TypeTags>
+	<UnitClass_Abilities>
+		<!--Both Phalangite tiers share identical modifiers, so a class binding suffices.-->
+		<Row UnitAbilityType="ABILITY_PHALANGITE" UnitClassType="UNIT_CLASS_PHALANGITE"/>
+		<!--Gives Hoplites the Phalangite-aware half of the formation bonus. Bound to the
+		    Hoplite class exactly as the base game binds ABILITY_HOPLITE. Vanilla Greece also
+		    picks this up, but can never field a Phalangite so it stays inert there.-->
+		<Row UnitAbilityType="ABILITY_PHALANX_SUPPORT" UnitClassType="UNIT_CLASS_HOPLITE"/>
+	</UnitClass_Abilities>
+	<Unit_Abilities>
+		<!--The Pezhetairoi embark modifier has to cancel a strength equal to the unit's
+		    own Combat, so each tier needs its own ability rather than a class binding.-->
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI" UnitType="UNIT_PEZHETAIROI"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI_2" UnitType="UNIT_PEZHETAIROI_2"/>
+	</Unit_Abilities>
+	<UnitAbilities>
+		<Row UnitAbilityType="ABILITY_PHALANGITE" Name="LOC_UNIT_PHALANGITE_NAME" Description="LOC_ABILITY_PHALANGITE_DESCRIPTION"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_ABILITY_PEZHETAIROI_DESCRIPTION"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI_2" Name="LOC_UNIT_PEZHETAIROI_NAME" Description="LOC_ABILITY_PEZHETAIROI_DESCRIPTION"/>
+		<Row UnitAbilityType="ABILITY_PHALANX_SUPPORT" Name="LOC_ABILITY_PHALANX_SUPPORT_NAME" Description="LOC_ABILITY_PHALANX_SUPPORT_DESCRIPTION"/>
+	</UnitAbilities>
+	<UnitAbilityModifiers>
+		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_ADJACENT_HOPLITE"/>
+		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_ADJACENT_PHALANGITE"/>
+		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_COMBAT_VS_CAVALRY"/>
+		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_SURROUNDED"/>
+		<Row UnitAbilityType="ABILITY_PHALANGITE" ModifierId="PHALANGITE_MOD_FLANK_VULNERABILITY"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI" ModifierId="PEZHETAIROI_MOD_IGNORE_ZOC"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI" ModifierId="PEZHETAIROI_MOD_MOVE_AFTER_ATTACK"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI" ModifierId="PEZHETAIROI_MOD_FLANKING_ATTACK"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI" ModifierId="PEZHETAIROI_MOD_COMBAT_VS_FLANKED"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI" ModifierId="PEZHETAIROI_MOD_EMBARKED_DEFENSE"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI_2" ModifierId="PEZHETAIROI_MOD_IGNORE_ZOC"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI_2" ModifierId="PEZHETAIROI_MOD_MOVE_AFTER_ATTACK"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI_2" ModifierId="PEZHETAIROI_MOD_FLANKING_ATTACK"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI_2" ModifierId="PEZHETAIROI_MOD_COMBAT_VS_FLANKED"/>
+		<Row UnitAbilityType="ABILITY_PEZHETAIROI_2" ModifierId="PEZHETAIROI_MOD_EMBARKED_DEFENSE_2"/>
+		<Row UnitAbilityType="ABILITY_PHALANX_SUPPORT" ModifierId="HOPLITE_MOD_ADJACENT_PHALANGITE"/>
+	</UnitAbilityModifiers>
+	<Unit_Advisories>
+		<Row UnitType="UNIT_PHALANGITE" AdvisoryClassType="ADVISORY_CLASS_MILITARY"/>
+		<Row UnitType="UNIT_PHALANGITE_2" AdvisoryClassType="ADVISORY_CLASS_MILITARY"/>
+		<Row UnitType="UNIT_PEZHETAIROI" AdvisoryClassType="ADVISORY_CLASS_MILITARY"/>
+		<Row UnitType="UNIT_PEZHETAIROI_2" AdvisoryClassType="ADVISORY_CLASS_MILITARY"/>
+	</Unit_Advisories>
+</Database>

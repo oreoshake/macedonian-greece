@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+	<!-- ==================================================	-->
+	<!--	Phalangite									-->
+	<!-- ==================================================	-->
+	<!-- The "+2 when adjacent to another Phalangite or a Hoplite" bonus is NOT defined
+	     here. Both Phalangite tiers carry the UNIT_CLASS_HOPLITE tag, which grants them
+	     the base game's ABILITY_HOPLITE and its HOPLITE_MOD_COMBAT_FROM_ADJACENT_HOPLITE
+	     modifier. That single tag also makes ordinary Hoplites gain their +2 when standing
+	     next to a Phalangite, which is the Hoplite change AGENTS.md asks for. -->
+
+	<!-- Braced spears blunt a charge. -->
+	<Modifier id="PHALANGITE_MOD_COMBAT_VS_CAVALRY" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_OPPONENT_UNIT_TAG_MATCHES">
+				<Argument name="Tag">UNIT_CLASS_CAVALRY</Argument>
+			</Requirement>
+		</SubjectRequirements>
+		<Argument name="Amount">2</Argument>
+		<String context="Preview">LOC_ABILITY_PHALANGITE_ANTI_CAVALRY_PREVIEW</String>
+	</Modifier>
+
+	<!-- Formation bonuses, split so the combat breakdown names the unit actually standing
+	     there rather than always saying "Adjacent Hoplite".
+	     NOTE: these were previously gated with inverse="true" on the adjacency requirement so
+	     that only one could fire. That silently never matched - inverse is not supported on
+	     REQUIREMENT_PLOT_ADJACENT_FRIENDLY_UNIT_TAG_MATCHES (no shipped content uses it that
+	     way), which suppressed the modifier entirely. The gate is removed, so a unit adjacent
+	     to BOTH a Hoplite and a Phalangite receives both +2 bonuses. -->
+	<Modifier id="PHALANGITE_MOD_ADJACENT_HOPLITE" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_PLOT_ADJACENT_FRIENDLY_UNIT_TAG_MATCHES">
+				<Argument name="Tag">UNIT_CLASS_HOPLITE</Argument>
+				<Argument name="IncludeCenter">false</Argument>
+			</Requirement>
+		</SubjectRequirements>
+		<Argument name="Amount">2</Argument>
+		<String context="Preview">LOC_ABILITY_HOPLITE_PREVIEW</String>
+	</Modifier>
+	<Modifier id="PHALANGITE_MOD_ADJACENT_PHALANGITE" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_PLOT_ADJACENT_FRIENDLY_UNIT_TAG_MATCHES">
+				<Argument name="Tag">UNIT_CLASS_PHALANGITE</Argument>
+				<Argument name="IncludeCenter">false</Argument>
+			</Requirement>
+		</SubjectRequirements>
+		<Argument name="Amount">2</Argument>
+		<String context="Preview">LOC_ABILITY_PHALANGITE_ADJACENT_PREVIEW</String>
+	</Modifier>
+	<!-- Attached to the base ABILITY_HOPLITE so ordinary Hoplites name the Phalangite too. -->
+	<Modifier id="HOPLITE_MOD_ADJACENT_PHALANGITE" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_PLOT_ADJACENT_FRIENDLY_UNIT_TAG_MATCHES">
+				<Argument name="Tag">UNIT_CLASS_PHALANGITE</Argument>
+				<Argument name="IncludeCenter">false</Argument>
+			</Requirement>
+		</SubjectRequirements>
+		<Argument name="Amount">2</Argument>
+		<String context="Preview">LOC_ABILITY_PHALANGITE_ADJACENT_PREVIEW</String>
+	</Modifier>
+
+	<!-- The sarissa wall: a phalanx presenting its front to a crowd only gets deadlier.
+	     Effect grants the bonus when adjacent to 2 or more enemy units (same effect the
+	     Colada & Tizona memento and the Gusa use). Deliberately paired with the flanking
+	     weakness below - strong head-on against numbers, brittle once taken in the side. -->
+	<Modifier id="PHALANGITE_MOD_SURROUNDED" collection="COLLECTION_OWNER" effect="EFFECT_ADJUST_UNIT_COMBAT_STRENGTH_MULTIPLE_ADJACENT_ENEMIES_MODIFIER">
+		<Argument name="Amount">3</Argument>
+		<String context="Preview">LOC_ABILITY_PHALANGITE_SURROUNDED_PREVIEW</String>
+	</Modifier>
+
+	<!-- A phalanx that is taken in the flank folds. The engine's flanking value is not
+	     exposed as a global parameter and EFFECT_GRANT_COMBAT_ADJACENCY is only a boolean
+	     enable, so the doubled penalty is expressed as an additional flat -2 to flank
+	     defence rather than as a true multiplier. -->
+	<Modifier id="PHALANGITE_MOD_FLANK_VULNERABILITY" collection="COLLECTION_OWNER" effect="EFFECT_UNIT_ADJUST_FLANK_DEFENSE_MODIFIER">
+		<Argument name="Amount">-2</Argument>
+		<String context="Preview">LOC_ABILITY_PHALANGITE_FLANK_PREVIEW</String>
+	</Modifier>
+
+	<!-- ==================================================	-->
+	<!--	Pezhetairoi									-->
+	<!-- ==================================================	-->
+	<Modifier id="PEZHETAIROI_MOD_IGNORE_ZOC" collection="COLLECTION_OWNER" effect="EFFECT_ADJUST_UNIT_IGNORE_ZOC">
+		<Argument name="Ignore">true</Argument>
+	</Modifier>
+
+	<Modifier id="PEZHETAIROI_MOD_MOVE_AFTER_ATTACK" collection="COLLECTION_OWNER" effect="EFFECT_UNIT_ADJUST_MOVE_AFTER_ATTACK">
+		<Argument name="Amount">1</Argument>
+	</Modifier>
+
+	<Modifier id="PEZHETAIROI_MOD_FLANKING_ATTACK" collection="COLLECTION_OWNER" effect="EFFECT_UNIT_ADJUST_FLANKING_ATTACK_MODIFIER">
+		<Argument name="Percent">50</Argument>
+		<String context="Preview">LOC_ABILITY_PEZHETAIROI_FLANKING_PREVIEW</String>
+	</Modifier>
+
+	<Modifier id="PEZHETAIROI_MOD_COMBAT_VS_FLANKED" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_TARGET_IS_ADJACENT_TO_FRIENDLY_UNIT">
+				<Argument name="IncludeAlliedUnits">true</Argument>
+			</Requirement>
+			<Requirement type="REQUIREMENT_PLAYER_IS_ATTACKING"/>
+		</SubjectRequirements>
+		<Argument name="Amount">5</Argument>
+		<String context="Preview">LOC_ABILITY_PEZHETAIROI_FLANKED_TARGET_PREVIEW</String>
+	</Modifier>
+
+	<!-- Embarked units defend at the age's EmbarkedUnitStrength (5 in Antiquity) instead
+	     of their own Combat. Adding back Combat - 5 restores the unit's own strength on
+	     defence, which is what "ignore EmbarkedUnitStrength for defence" means. The amount
+	     is therefore per tier. -->
+	<Modifier id="PEZHETAIROI_MOD_EMBARKED_DEFENSE" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_EMBARKED_STRENGTH_MODIFIER">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_PLAYER_IS_ATTACKING" inverse="true"/>
+		</SubjectRequirements>
+		<Argument name="Amount">25</Argument>
+		<String context="Preview">LOC_ABILITY_PEZHETAIROI_EMBARKED_PREVIEW</String>
+	</Modifier>
+	<Modifier id="PEZHETAIROI_MOD_EMBARKED_DEFENSE_2" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_EMBARKED_STRENGTH_MODIFIER">
+		<SubjectRequirements>
+			<Requirement type="REQUIREMENT_PLAYER_IS_ATTACKING" inverse="true"/>
+		</SubjectRequirements>
+		<Argument name="Amount">30</Argument>
+		<String context="Preview">LOC_ABILITY_PEZHETAIROI_EMBARKED_PREVIEW</String>
+	</Modifier>
+</GameEffects>

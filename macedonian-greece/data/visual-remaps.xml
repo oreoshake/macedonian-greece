@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Database>
+	<!-- New units cannot ship 3D art: unit models live in the packaged BLP archives and
+	     UpdateArt is not usable by modders. VisualRemaps is the supported way to relink a
+	     gameplay entry onto an existing asset, so the Phalangites borrow the Spearman and
+	     the Pezhetairoi borrow the Numidian Cavalry, as AGENTS.md specifies. -->
+	<VisualRemaps>
+		<Row>
+			<ID>REMAP_PHALANGITE</ID>
+			<DisplayName>LOC_REMAP_PHALANGITE</DisplayName>
+			<Kind>UNIT</Kind>
+			<From>UNIT_PHALANGITE</From>
+			<To>UNIT_SPEARMAN</To>
+		</Row>
+		<Row>
+			<ID>REMAP_PHALANGITE_2</ID>
+			<DisplayName>LOC_REMAP_PHALANGITE</DisplayName>
+			<Kind>UNIT</Kind>
+			<From>UNIT_PHALANGITE_2</From>
+			<To>UNIT_SPEARMAN</To>
+		</Row>
+		<Row>
+			<ID>REMAP_PEZHETAIROI</ID>
+			<DisplayName>LOC_REMAP_PEZHETAIROI</DisplayName>
+			<Kind>UNIT</Kind>
+			<From>UNIT_PEZHETAIROI</From>
+			<To>UNIT_NUMIDIAN_CAVALRY</To>
+		</Row>
+		<Row>
+			<ID>REMAP_PEZHETAIROI_2</ID>
+			<DisplayName>LOC_REMAP_PEZHETAIROI</DisplayName>
+			<Kind>UNIT</Kind>
+			<From>UNIT_PEZHETAIROI_2</From>
+			<To>UNIT_NUMIDIAN_CAVALRY</To>
+		</Row>
+	</VisualRemaps>
+</Database>

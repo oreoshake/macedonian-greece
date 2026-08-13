@@ -1,0 +1,150 @@
+# Macedonian Greece
+
+A Civilization VII mod adding **Macedonian Greece** as a selectable Antiquity civilization
+that fields all three Macedonian unique units — Hoplites, Phalangites and Pezhetairoi —
+alongside the Greek civic tradition.
+
+Vanilla Greece is left completely untouched and remains separately playable.
+
+## Design
+
+Macedon is granted `TRAIT_GREECE` in addition to its own `TRAIT_MACEDON`. In the base game
+`TRAIT_GREECE` is a pure content key — it gates the Greek civics tree, the Acropolis quarter,
+the Odeon and Parthenon, the Greek traditions and the Hoplite, and is not tied to
+`CIVILIZATION_GREECE`. Inheriting it gives Macedon that entire kit without duplicating a
+single row, so `TRAIT_MACEDON` carries only the two new units.
+
+## Units
+
+| Unit | Tier | Combat | Cost | Maint. | Replaces |
+|---|---|---|---|---|---|
+| Hoplite | 1–3 | 20/25/30 | — | — | inherited from Greece, unchanged |
+| Phalangite | 2 | 25 | 70 | 2 | *nothing — additive* |
+| Phalangite II | 3 | 30 | 115 | 3 | *nothing — additive* |
+| Pezhetairoi | 2 | 30 | 90 | 4 | Chariot |
+| Pezhetairoi II | 3 | 35 | 135 | 5 | Horseman |
+
+The Hoplite already occupies the whole infantry replace chain (Warrior → Spearman → Phalanx),
+so the Phalangite is deliberately additive. That is what lets Macedon field all three at once.
+
+**Phalangite** — +2 when adjacent to a Phalangite or a Hoplite; +2 against Cavalry; +3 when
+adjacent to 2 or more enemy Units ("Sarissa Wall"); suffers a heavier flanking penalty when
+defending. The last two are paired on purpose: the phalanx grows stronger facing a crowd
+head-on but folds when taken in the side.
+
+**Pezhetairoi** — exerts Zone of Control and ignores enemy Zone of Control; can move after
+attacking; does not lose Combat Strength defending while embarked; +5 attacking an enemy that
+is flanked ("Hammer and Anvil"); increased flanking bonus ("Companion Charge").
+
+**Hoplite** — unchanged, except it now also gains +2 when adjacent to a Phalangite.
+
+The Hoplite and Phalangite adjacency bonuses are separate modifiers so the combat breakdown
+names the unit actually standing there rather than always reading "Adjacent Hoplite". They
+**stack by design**: a unit adjacent to both receives both, for +4. This is an accepted trade —
+the engine offers no way to suppress one without also losing the per-unit labelling.
+
+## Known limitations
+
+### Unit portraits are blank
+
+The large unit portrait in the unit-actions panel and the army panel renders as a black box
+for the Phalangite and Pezhetairoi.
+
+Mods cannot ship 3D models — unit art lives in packaged `.blp` archives, and the developer
+documentation states `UpdateArt` "won't be useful for modders until art tools are released".
+This mod works around that with `VisualRemaps`, which successfully borrows the Spearman and
+Numidian Cavalry models, so **the units render correctly on the map**.
+
+The portrait, however, is a live 3D render rather than an icon:
+
+```js
+// base-standard/ui/unit-actions/unit-actions.js:664
+WorldUI.requestPortrait(unitType, unitType, ...);
+this.portraitImage.style.backgroundImage = `url("live:/${unitType}")`;
+```
+
+It resolves models by raw unit type and does not consult the visual-remap layer that the world
+renderer honours. There is no portrait table in the gameplay schema and no data hook anywhere
+in the shipped files, so this cannot be fixed with data. It is fixable with a UI decorator
+(JavaScript patching `unit-actions.js` and `army-panel.js`), which is deliberately not shipped
+— it would break whenever those panels are restructured by a game update.
+
+Everything else is unaffected: map flags, unit tooltips, the tech tree, the Civilopedia and all
+rules text use the mod's own generated icons and display correctly.
+
+### Civilization crest and panel background are blank
+
+The shell derives these two assets by hardcoded string convention from the civilization type:
+
+```js
+// core/ui/utilities/utilities-image.js:352
+url('blp:civ_sym_${civName.split("CIVILIZATION_").pop().toLowerCase()}')
+// core/ui/shell/create-panels/create-game-model.js:65
+`bg-panel-${civId.replace("CIVILIZATION_", "").toLowerCase()}`
+```
+
+Those lookups bypass the icon database entirely, so no `IconDefinitions` row can redirect them.
+The base game's own "Random" entry is blank for exactly the same reason.
+
+### Deviations from the spec
+
+`AGENTS.md` describes several mechanics the modifier system cannot express exactly:
+
+| Spec | Shipped |
+|---|---|
+| Phalangite melee attack at range 2 | Replaced with "Sarissa Wall" (+3 vs 2+ adjacent enemies). `Range` is inert unless `RangedCombat` is also set, which would have made the unit a ranged unit |
+| Phalangite 2× flanking penalty | Flat −2 flank defence — the engine's flanking value is not exposed as a global parameter |
+| Pezhetairoi +2 flanking bonus | +50% — the effect takes a `Percent` argument, not a flat amount |
+| Pezhetairoi +5 when flanked by **2 or more** | Fires at 1 or more — the requirement has no count argument |
+| Army Commander sharing a tile counts as 2 | **Not implemented** — not expressible in the modifier system |
+| Hoplite/Phalangite adjacency is a single +2 | **Deliberately stacks to +4** when adjacent to both, chosen so the combat breakdown can name the neighbouring unit. Suppressing one bonus is not expressible: `inverse="true"` silently never matches on `REQUIREMENT_PLOT_ADJACENT_FRIENDLY_UNIT_TAG_MATCHES` (no shipped content uses it that way), and there is no `REQUIREMENTSET_TEST_NONE` — only `TEST_ALL` and `TEST_ANY`. The alternative was a single shared modifier with a generic "Phalanx Formation" label |
+
+## Layout
+
+```
+macedonian-greece/
+  macedonian-greece.modinfo
+  config/config.xml            shell: civ selection, unique items, leader bias
+  data/                        civ definition, units, modifiers, tech unlocks, icons, remaps
+  text/en_us/                  localization
+  texture/                     generated icon art (imported, see below)
+  tools/generate-icons.py      regenerates texture/ — dev only, excluded from the upload
+```
+
+Icons are generated procedurally rather than hand-drawn, so they can be re-tuned by editing
+`tools/generate-icons.py` and re-running it. Imported files must be referenced as
+`fs://game/<mod-id>/<path>` — omitting the mod-id segment fails silently with no load error.
+
+## Building
+
+Copy the `macedonian-greece/` folder into:
+
+```
+%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Mods\
+```
+
+`.modinfo` changes are only read at boot, so a full restart is required — returning to the
+main menu is not enough.
+
+To produce a clean Steam Workshop upload folder:
+
+```
+powershell -ExecutionPolicy Bypass -File .\Export-WorkshopContent.ps1
+```
+
+### Abilities are granted when a unit is built
+
+Unit abilities are attached at spawn, not re-evaluated each turn. A unit that already exists
+when the mod is installed or updated will **not** gain abilities added since it was trained.
+When testing a change to an ability, train a fresh unit or start a new game — an existing unit
+showing no bonus is usually staleness, not a broken modifier.
+
+## Troubleshooting
+
+`%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Logs\` holds `Database.log`
+(schema and foreign-key errors), `Modding.log` (which action groups applied) and `UI.log`
+(failed resource loads — note it records failures only, never successes).
+
+Setting `CopyDatabasesToDisk 1` in `AppOptions.txt` makes the game dump its live databases to
+`Debug\*.sqlite` after loading, which is the only reliable way to confirm what a mod's rows
+actually became.

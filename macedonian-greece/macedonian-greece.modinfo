@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="macedonian-greece" version="1"
+	xmlns="ModInfo">
+	<Properties>
+		<Name>LOC_MODULE_MACEDONIAN_GREECE_NAME</Name>
+		<Description>LOC_MODULE_MACEDONIAN_GREECE_DESCRIPTION</Description>
+		<Authors>LOC_MODULE_MACEDONIAN_GREECE_AUTHORS</Authors>
+		<EnabledByDefault>1</EnabledByDefault>
+		<Package>Mod</Package>
+	</Properties>
+	<Dependencies>
+		<Mod id="base-standard" title="LOC_MODULE_BASE_STANDARD_NAME" />
+	</Dependencies>
+	<References>
+		<Mod id="age-antiquity" title="LOC_MODULE_AGE_ANTIQUITY_NAME" />
+	</References>
+	<ActionCriteria>
+		<Criteria id="always">
+			<AlwaysMet></AlwaysMet>
+		</Criteria>
+		<Criteria id="antiquity-age-current">
+			<AgeInUse>AGE_ANTIQUITY</AgeInUse>
+		</Criteria>
+	</ActionCriteria>
+	<ActionGroups>
+		<ActionGroup id="macedonian-greece-art" scope="game" criteria="always">
+			<Actions>
+				<ImportFiles>
+					<Item>texture/civ_sym_macedon.png</Item>
+					<Item>texture/bg-panel-macedon.png</Item>
+					<Item>texture/bg_panel_macedon.png</Item>
+					<Item>texture/unitflag_phalangite.png</Item>
+					<Item>texture/unitflag_pezhetairoi.png</Item>
+					<Item>texture/fi_unit_phalangite_64.png</Item>
+					<Item>texture/fi_unit_pezhetairoi_64.png</Item>
+				</ImportFiles>
+				<UpdateIcons>
+					<Item>data/icons/icons.xml</Item>
+				</UpdateIcons>
+				<UpdateVisualRemaps>
+					<Item>data/visual-remaps.xml</Item>
+				</UpdateVisualRemaps>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="macedonian-greece-text" scope="game" criteria="always">
+			<Actions>
+				<UpdateText>
+					<Item>text/en_us/CivilizationText.xml</Item>
+					<Item>text/en_us/ModuleText.xml</Item>
+					<Item>text/en_us/UnitText.xml</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="base-game-main-macedonian-greece" scope="game" criteria="always">
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/civilizations-legacy.xml</Item>
+					<Item>data/civilizations-shared.xml</Item>
+					<Item>data/unlocks.xml</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="age-antiquity-main-macedonian-greece" scope="game" criteria="antiquity-age-current">
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/civilizations-antiquity.xml</Item>
+					<Item>data/units.xml</Item>
+					<Item>data/units-gameeffects.xml</Item>
+					<Item>data/progression-trees-tech.xml</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="shell-macedonian-greece" scope="shell" criteria="always">
+			<Actions>
+				<ImportFiles>
+					<Item>texture/civ_sym_macedon.png</Item>
+					<Item>texture/bg-panel-macedon.png</Item>
+					<Item>texture/bg_panel_macedon.png</Item>
+					<Item>texture/unitflag_phalangite.png</Item>
+					<Item>texture/unitflag_pezhetairoi.png</Item>
+					<Item>texture/fi_unit_phalangite_64.png</Item>
+					<Item>texture/fi_unit_pezhetairoi_64.png</Item>
+				</ImportFiles>
+				<UpdateIcons>
+					<Item>data/icons/icons.xml</Item>
+				</UpdateIcons>
+				<!-- Load Visual Remaps in the shell too, so they can be adjusted. -->
+				<UpdateVisualRemaps>
+					<Item>data/visual-remaps.xml</Item>
+				</UpdateVisualRemaps>
+				<UpdateDatabase>
+					<Item>config/config.xml</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/CivilizationText.xml</Item>
+					<Item>text/en_us/ModuleText.xml</Item>
+					<Item>text/en_us/UnitText.xml</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+	</ActionGroups>
+	<LocalizedText>
+		<File>text/en_us/ModuleText.xml</File>
+	</LocalizedText>
+</Mod>

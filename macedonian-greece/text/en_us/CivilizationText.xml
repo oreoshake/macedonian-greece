@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+	<EnglishText>
+		<Row Tag="LOC_CIVILIZATION_MACEDON_NAME">
+			<Text>Macedonian Greece</Text>
+		</Row>
+		<Row Tag="LOC_CIVILIZATION_MACEDON_FULLNAME">
+			<Text>Kingdom of Macedon</Text>
+		</Row>
+		<Row Tag="LOC_CIVILIZATION_MACEDON_ADJECTIVE">
+			<Text>Macedonian</Text>
+		</Row>
+		<Row Tag="LOC_CIVILIZATION_MACEDON_DESCRIPTION">
+			<Text>A Greek civilization built around the combined arms of the Macedonian army. Fields Hoplites, Phalangites and Pezhetairoi together, and shares the Greek civic traditions and the Acropolis.</Text>
+		</Row>
+		<Row Tag="LOC_UNLOCK_PLAY_AS_ALEXANDER_MACEDON_TOOLTIP">
+			<Text>Alexander led the Macedonian army that these units were built around.</Text>
+		</Row>
+		<Row Tag="LOC_UNLOCK_PLAY_AS_AUGUSTUS_MACEDON_TOOLTIP">
+			<Text>Augustus favors the disciplined, expansionist Macedonian war machine.</Text>
+		</Row>
+		<Row Tag="LOC_UNLOCK_PLAY_AS_MACHIAVELLI_MACEDON_TOOLTIP">
+			<Text>Machiavelli favors Macedon's Greek statecraft.</Text>
+		</Row>
+		<!--Visual Remap toggles, shown under Options - Game - Extras.-->
+		<Row Tag="LOC_REMAP_PHALANGITE">
+			<Text>Macedonian Greece: Phalangite Model</Text>
+		</Row>
+		<Row Tag="LOC_REMAP_PEZHETAIROI">
+			<Text>Macedonian Greece: Pezhetairoi Model</Text>
+		</Row>
+		<!--City names: Pella is the capital.-->
+		<Row Tag="LOC_CITY_NAME_MACEDON1"><Text>Pella</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON2"><Text>Aigai</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON3"><Text>Amphipolis</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON4"><Text>Thessalonike</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON5"><Text>Dion</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON6"><Text>Philippi</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON7"><Text>Pydna</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON8"><Text>Beroea</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON9"><Text>Edessa</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON10"><Text>Methone</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON11"><Text>Heraclea Lyncestis</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON12"><Text>Stobi</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON13"><Text>Olynthus</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON14"><Text>Potidaea</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON15"><Text>Mieza</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON16"><Text>Aiane</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON17"><Text>Kassandreia</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON18"><Text>Europos</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON19"><Text>Herakleion</Text></Row>
+		<Row Tag="LOC_CITY_NAME_MACEDON20"><Text>Antigoneia</Text></Row>
+	</EnglishText>
+</Database>
